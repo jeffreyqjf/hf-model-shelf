@@ -1,0 +1,34 @@
+﻿<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model Shelf · 模型仓库</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#13776b"/><path d="m7 13 11-6 11 6-11 6zM7 18l11 6 11-6M7 23l11 6 11-6" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>Model Shelf</div><span class="muted">模型仓库管理</span><i></i><button id="locate">搜索全部模型　Ctrl K</button><span id="login"></span><button id="scan">↻　重新扫描</button></header>
+<main>
+<div class="switchline"><div class="switcher"><button id="editView" aria-pressed="true">本地计划</button><button id="liveView" aria-pressed="false">远端实况</button></div>
+<div id="draftBar"><select id="quickDraft" aria-label="选择草稿"></select><button id="loadDraft" title="加载整份草稿，自动备份当前计划">加载</button><button id="mergeDraft">合并</button><button id="deleteDraft">删除</button><button id="saveDraft">＋ 存草稿</button><button id="plans">更多</button></div>
+<div id="liveTools" hidden><span class="muted" id="liveStamp"></span><button id="refreshLive">↻ 刷新远端</button></div></div>
+<div id="draftMsg" hidden><span id="draftText"></span> <button id="undoDraft">撤销</button></div>
+<div id="note" hidden></div>
+<details id="transfer" hidden open>
+<summary><b id="transferTitle"></b><span id="transferSummary"></span></summary>
+<div class="transferBody">
+<progress id="transferBar" max="100"></progress>
+<div id="transferItems"></div>
+<div id="metrics"></div>
+<div id="transferDetail" class="muted"></div>
+</div></details>
+<section id="livePanel" hidden><div class="columns">
+<article><div class="head"><b id="liveCount">远端仓库</b><i></i><span class="pill green">只读</span></div><div class="tools"><input id="liveFind" placeholder="搜索远端仓库"></div><div class="scroll" id="liveList"></div></article>
+<article><div class="head"><b class="name" id="liveName"></b><span id="liveTime" class="muted"></span><a id="liveLink" target="_blank" rel="noreferrer">↗</a></div><div class="tools"><input id="liveSearch" placeholder="搜索远端文件路径"><button id="liveExpand">全部展开</button></div><div id="liveTree" class="scroll"></div><footer id="liveFoot"></footer></article>
+</div></section>
+<div id="workspace"><section class="top"><div><small>HUGGING FACE　 /　 MODEL</small><div class="line"><select id="repo"></select><span id="privacy"></span><a id="link" target="_blank" rel="noreferrer">↗</a></div></div><i></i><button id="new">＋ 添加仓库</button><button id="sync">↻ 核对远端</button><button id="createNow" hidden>＋ 创建远端仓库</button><button class="primary" id="upload">↑　上传计划</button></section>
+<div class="syncbar"><button id="overview">全部仓库</button><button id="all">↻ 同步并核对全部</button><label><input type="checkbox" id="auto"> 自动同步</label><i></i><span id="summary"></span><button id="extras">配套文件</button></div>
+<div id="stats"></div>
+<div class="columns"><article><div class="head"><b>本地模型</b><i></i><span id="count"></span><button id="folders">管理目录</button><button id="fold">全部折叠</button></div>
+<div class="tools"><input placeholder="搜索目录或文件…" id="find"><select id="scope"><option value="">全部</option><option>未安排</option><option>已安排</option></select></div>
+<div class="scroll" id="local"></div><footer><button id="clear">清空</button><span id="selected"></span><i></i><button class="primary" id="add">加入目录　→</button></footer></article>
+<article><div class="head"><b>仓库预览</b><span class="pill">⑂ main</span><i></i><span id="time"></span><button id="more">管理</button></div>
+<div class="tools"><input id="search" placeholder="搜索仓库路径…"><select id="filter"><option value="">全部状态</option><option>未核对</option><option>待上传</option><option>待校验</option><option>已上传</option><option>差异</option><option>缺失</option><option>仅远端</option></select><button id="expand">展开全部</button></div>
+<div class="row labels"><span>文件名 / 本地位置</span><span>大小</span><span>状态</span><span></span></div><div class="scroll" id="tree"></div>
+<footer><span>计划自动保存到本机 · 移除计划不会删除文件</span><i></i><button id="batch">批量编辑</button></footer></article></div></div></main>
+<dialog id="modal"><form id="form"><h2 id="title"></h2><div id="content"></div><p id="error"></p><div class="line"><i></i><button type="button" id="cancel">取消</button><button class="primary" id="ok">确认</button></div></form></dialog>
+<script src="/ui.js"></script></body></html>
